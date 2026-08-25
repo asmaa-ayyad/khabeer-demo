@@ -1,0 +1,24 @@
+<svg width="320" height="280" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="280" rx="28" fill="#F4F7FA"/>
+  <ellipse cx="160" cy="248" rx="110" ry="14" fill="#E4EAF0"/>
+  <!-- Provider in suit -->
+  <ellipse cx="128" cy="86" rx="28" ry="32" fill="#F2C9A8"/>
+  <path d="M108 78c4-14 36-16 40 2 2 10-8 16-20 16s-22-6-20-18z" fill="#2C2C2C"/>
+  <rect x="104" y="118" width="52" height="72" rx="12" fill="#1B6CA8"/>
+  <rect x="120" y="118" width="20" height="36" fill="#F7F7F7"/>
+  <rect x="126" y="118" width="8" height="28" fill="#2B7FBF"/>
+  <path d="M92 188c8-28 28-36 40-36s34 10 40 36v18H92v-18z" fill="#163A5F"/>
+  <rect x="86" y="168" width="22" height="16" rx="4" fill="#8B5A2B"/>
+  <ellipse cx="97" cy="176" rx="8" ry="6" fill="#A56B3A"/>
+  <!-- Client in hoodie -->
+  <ellipse cx="198" cy="92" rx="26" ry="30" fill="#E8B896"/>
+  <path d="M180 86c6-16 36-14 38 4 1 9-10 14-20 14s-20-5-18-18z" fill="#1A1A1A"/>
+  <path d="M172 122c4-10 20-16 28-16s22 6 26 16l8 58h-70l8-58z" fill="#3D8FDB"/>
+  <path d="M176 122c8-4 40-4 48 0v10c-8-6-40-6-48 0v-10z" fill="#5AA3E8"/>
+  <circle cx="188" cy="98" r="2.2" fill="#2A1A12"/>
+  <circle cx="206" cy="98" r="2.2" fill="#2A1A12"/>
+  <path d="M190 108c6 5 14 5 18 0" stroke="#C47A5A" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="122" cy="90" r="2.4" fill="#2A1A12"/>
+  <circle cx="138" cy="90" r="2.4" fill="#2A1A12"/>
+  <path d="M124 100c6 5 14 5 18 0" stroke="#C47A5A" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

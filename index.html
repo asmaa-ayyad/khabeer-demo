@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خبير — اليوزر فلو</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get("lang") || "";
+      if (/^en/i.test(q)) {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="studio">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-inner" id="device">
+          <div class="status-bar">
+            <span id="clock">9:41</span>
+            <span class="icons">
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4.5" y="5" width="3" height="7" rx="0.5"/><rect x="9" y="2" width="3" height="10" rx="0.5"/><rect x="13.5" y="0" width="3" height="12" rx="0.5"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 3.2c2.1 0 4.1.8 5.6 2.2l-1.1 1.1A6.1 6.1 0 0 0 8 4.8a6.1 6.1 0 0 0-4.5 1.7L2.4 5.4A7.7 7.7 0 0 1 8 3.2zm0 3.2c1.2 0 2.3.4 3.2 1.2L10 8.8A2.9 2.9 0 0 0 8 8a2.9 2.9 0 0 0-2 .8L4.8 7.6A4.5 4.5 0 0 1 8 6.4zM8 11.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="1" width="21" height="10" rx="2.2" stroke="currentColor"/><rect x="2" y="2.5" width="16" height="7" rx="1.2" fill="currentColor"/><rect x="22.5" y="4" width="1.8" height="4" rx="0.6" fill="currentColor"/></svg>
+            </span>
+          </div>
+
+          <div class="screens">
+            <section class="screen fade" id="splash">
+              <div class="scroll" style="display:grid;place-items:center;height:100%;padding:0;background:#fff">
+                <img src="assets/icons/splash.svg" alt="خبير" style="width:168px;height:auto" />
+              </div>
+            </section>
+
+            <section class="screen" id="role">
+              <div class="scroll">
+                <div class="top-row">
+                  <span></span>
+                  <button type="button" class="lang js-lang-toggle" aria-label="Language"><span class="js-lang-label">العربية</span> <img src="assets/icons/language.svg" alt="" /></button>
+                </div>
+                <div class="hero-stack">
+                  <div class="hero-back"></div>
+                  <div class="hero-front">
+                    <img src="assets/icons/onboarding.png" alt="" />
+                  </div>
+                </div>
+                <div class="center-copy">
+                  <h1>انطلق معنا لاكتشاف خدمات موثوقة أو لمشاركة خبراتك</h1>
+                  <p>اختر الطريق الذي يناسبك وابدأ فوراً كعميل يبحث عن احتياجاته أو كمزود يطور عمله</p>
+                </div>
+                <div class="stack-btns">
+                  <button class="btn" id="btn-client" data-go="signup">ابحث عن مزود خدمة</button>
+                  <button class="btn" id="btn-provider" data-go="signup">أقدم خدمة</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" id="signup">
+              <div class="scroll">
+                <div class="top-row">
+                  <button class="back-btn" data-go="role" aria-label="رجوع"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                  <button type="button" class="lang js-lang-toggle" aria-label="Language"><span class="js-lang-label">العربية</span></button>
+                </div>
+                <h1 class="title">أهلاً بك</h1>
+                <p class="subtitle">أنشئ حسابك لاستخدام جميع ميزات التطبيق بسهولة وفي خطوات بسيطة.</p>
+                <div class="avatar-pick">
+                  <img src="assets/icons/person.svg" alt="" />
+                  <span class="cam"><img src="assets/icons/outlineCamera.svg" alt="" /></span>
+                </div>
+                <div class="label">الاسم الكامل</div>
+                <div class="row-2">
+                  <div class="field" id="f-first"><img class="lead" src="assets/icons/person.svg" alt="" /><input id="in-first" placeholder="الاسم الأول" readonly /></div>
+                  <div class="field" id="f-last"><img class="lead" src="assets/icons/person.svg" alt="" /><input id="in-last" placeholder="الاسم الأخير" readonly /></div>
+                </div>
+                <div class="label">البريد الإلكتروني</div>
+                <div class="field" id="f-email"><img class="lead" src="assets/icons/email.svg" alt="" /><input id="in-email" placeholder="أدخل بريدك الإلكتروني" readonly /></div>
+                <div class="label">رقم الجوال <span class="muted">(اختياري)</span></div>
+                <div class="phone-row">
+                  <div class="dial"><img src="assets/icons/sa.svg" alt="" /> +966</div>
+                  <div class="field"><img class="lead" src="assets/icons/phone.svg" alt="" /><input placeholder="5XXXXXXXX" readonly /></div>
+                </div>
+                <div class="label">كلمة المرور</div>
+                <div class="field" id="f-pass"><img class="lead" src="assets/icons/lock.svg" alt="" /><input id="in-pass" type="password" placeholder="أدخل كلمة المرور" readonly /><img class="lead" src="assets/icons/eyeClose.svg" alt="" /></div>
+                <div class="label">تأكيد كلمة المرور</div>
+                <div class="field" id="f-confirm"><img class="lead" src="assets/icons/lock.svg" alt="" /><input id="in-confirm" type="password" placeholder="أعد إدخال كلمة المرور" readonly /><img class="lead" src="assets/icons/eyeClose.svg" alt="" /></div>
+                <label class="check">
+                  <input type="checkbox" id="in-terms" />
+                  <span>قرأت ووافقت على <span class="link">الشروط والأحكام وسياسة الخصوصية</span></span>
+                </label>
+                <button class="btn" id="btn-signup" style="margin-top:16px" data-go="client-home">إنشاء حساب</button>
+                <div class="divider-or">أو سجل بسهولة باستخدام</div>
+                <div class="social"><img src="assets/icons/google.svg" alt="" /> سجل باستخدام حساب Google</div>
+                <p class="foot-prompt">لديك حساب بالفعل؟ <span class="link" data-go="login">تسجيل الدخول</span></p>
+              </div>
+            </section>
+
+            <section class="screen" id="complete-profile">
+              <div class="scroll">
+                <div class="top-row">
+                  <button class="back-btn" data-go="signup" aria-label="رجوع"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                  <button type="button" class="lang js-lang-toggle" aria-label="Language"><span class="js-lang-label">العربية</span></button>
+                </div>
+                <h1 class="title">عنوانك</h1>
+                <p class="subtitle">أدخل تفاصيل عنوانك ورقم هاتفك عشان نقدر نخدمك ونوصل لك بسهولة</p>
+                <div class="label">مسمى العنوان</div>
+                <div class="chips">
+                  <button class="chip on" type="button">المنزل</button>
+                  <button class="chip" type="button">العمل</button>
+                  <button class="chip" type="button">أخرى</button>
+                </div>
+                <div class="label">الدولة</div>
+                <div class="field" id="f-country"><input id="in-country" placeholder="السعودية" readonly /></div>
+                <div class="label">المدينة</div>
+                <div class="field" id="f-city"><input id="in-city" placeholder="الرياض" readonly /></div>
+                <div class="label">الحي</div>
+                <div class="field"><input value="حي السعوديين" readonly /></div>
+                <button class="btn" id="btn-save-profile" style="margin-top:24px" data-go="client-home">حفظ</button>
+                <button class="btn ghost" style="margin-top:10px" data-go="client-home">تخطي</button>
+              </div>
+            </section>
+
+            <section class="screen fade shot-sticky-tab" id="client-home">
+              <div class="shot-ui">
+                <div class="shot-scroll">
+                  <div class="shot-stack">
+                    <img src="assets/design/home.png" alt="" />
+                    <button class="hotspot hs-analyze" data-hid="btn-analyze-home" type="button" data-go="ai-assistant"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="html-ui">
+              <div class="home-blue">
+                <div class="home-appbar">
+                  <button class="loc-chip" type="button">
+                    <span class="loc-ico"><img src="assets/icons/mapLocation.svg" alt="" /></span>
+                    حي السعوديين، الرياض
+                    <img class="loc-chev" src="assets/icons/chevronLeft.svg" alt="" />
+                  </button>
+                  <button class="notif-btn" data-go="notifications" type="button">
+                    <img src="assets/icons/notification.svg" alt="" />
+                    <span class="dot hidden" id="client-bell-dot"></span>
+                  </button>
+                </div>
+                <div class="home-hero-copy">
+                  <h2>خلّينا نساعدك، وش اللي شاغل بالك اليوم؟</h2>
+                  <p>مساعد ذكي يساعدنا نرشّح لك الخبراء الأنسب</p>
+                  <button class="analyze-btn" data-hid="btn-analyze-home" type="button" data-go="ai-assistant">حلّل المشكلة <img src="assets/icons/ai.svg" alt="" /></button>
+                </div>
+              </div>
+              <div class="home-sheet">
+                <div class="accepted-banner hidden" id="client-accepted-banner"></div>
+                <div class="section-h"><h3>استكشف الخدمات</h3></div>
+                <div class="cats">
+                  <div class="cat" data-go="search"><img src="assets/icons/electrical.svg" alt="" /> الكهربائي</div>
+                  <div class="cat" data-go="search"><img src="assets/icons/airCondition.svg" alt="" /> تصليح المكيفات</div>
+                  <div class="cat" data-go="search"><img src="assets/icons/plumbing.svg" alt="" /> السباكة</div>
+                  <div class="cat" data-go="search"><img src="assets/icons/paint.svg" alt="" /> الدهان</div>
+                  <div class="cat" data-go="search"><img src="assets/icons/network.svg" alt="" /> الاتصالات</div>
+                </div>
+                <div class="section-h"><h3>خبراء مميزون</h3><span data-go="search-results">المزيد ›</span></div>
+                <div class="h-scroll">
+                  <article class="xcard h-card" data-go="expert-profile">
+                    <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                    <div class="xcard-top">
+                      <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                      <div class="xcard-meta">
+                        <h4>محمد علي <img class="v-ico" src="assets/icons/verified.svg" alt="" /></h4>
+                        <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> الكهربائي</div>
+                        <div class="meta-pair">
+                          <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                          <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tags"><span>تمديدات</span><span class="tag-peach">لوحات التحكم</span></div>
+                  </article>
+                  <article class="xcard h-card" data-go="expert-profile">
+                    <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                    <div class="xcard-top">
+                      <div class="photo"><img src="assets/design/photos/expert-3.jpg" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.8 <small>(75شخص)</small></div></div>
+                      <div class="xcard-meta">
+                        <h4>أحمد السعيد <img class="v-ico" src="assets/icons/verified.svg" alt="" /></h4>
+                        <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> تصليح المكيفات</div>
+                        <div class="meta-pair">
+                          <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">5 سنة خبرة</span></span>
+                          <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tags"><span>تنظيف الوحدات</span><span class="tag-peach">تركيب</span></div>
+                  </article>
+                </div>
+                <div class="help-card">
+                  <div class="help-copy">
+                    <strong>فيه عندك سؤال؟</strong>
+                    <span>تواصل مع الدعم الفني ›</span>
+                  </div>
+                  <span class="help-ico"><img src="assets/icons/italicSupport.svg" alt="" /></span>
+                </div>
+                <div class="section-h"><h3>قريبين منك</h3><span data-go="search-results">المزيد ›</span></div>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/expert-3.jpg" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>فاطمة علي</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> الدهان</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>دهان داخلي</span><span class="tag-peach">واجهات</span></div>
+                </article>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>عمر خليل</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> السباكة</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تسريبات</span><span class="tag-peach">تمديدات مياه</span></div>
+                </article>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>خالد سعيد <img class="v-ico" src="assets/icons/verified.svg" alt="" /></h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> الاتصالات</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>فايبر</span><span class="tag-peach">راوتر</span></div>
+                </article>
+                <div class="section-h"><h3>خبراء في مناطق اخرى</h3></div>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>محمد سالم</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> تصليح المكيفات</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 3 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تنظيف الوحدات</span><span class="tag-peach">تركيب</span></div>
+                </article>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/expert-3.jpg" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>محمد الطيب</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> السباكة</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 4 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تسريبات</span><span class="tag-peach">تمديدات مياه</span></div>
+                </article>
+                <div class="section-h"><h3>قصص نجاح من التطبيق</h3></div>
+                <div class="h-scroll">
+                  <article class="story-card">
+                    <div class="story-who"><div class="avatar sm">ع</div> علي محمد</div>
+                    <p>لقد كانت تجربتي مع مزود الخدمة رائعة! الخدمة كانت سريعة وفعالة، وكنت راضيًا تمامًا عن الدعم الذي تلقيته.</p>
+                  </article>
+                  <article class="story-card">
+                    <div class="story-who"><div class="avatar sm sarah">س</div> سارة أحمد</div>
+                    <p>شغل نظيف والتزم بالموعد. أصلحت اللوحة بسرعة ووضّح لي المشكلة من البداية.</p>
+                  </article>
+                </div>
+                <div class="cta-card">
+                  <h3>مو متأكد من البداية؟</h3>
+                  <p>مساعد ذكي يساعدنا نرشّح لك الخبراء الأنسب</p>
+                  <button class="analyze-btn" id="btn-analyze-cta" type="button" data-go="ai-assistant">حلّل المشكلة <img src="assets/icons/ai.svg" alt="" /></button>
+                </div>
+              </div>
+              </div>
+              <nav class="tabbar">
+                <button data-go="client-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button data-go="client-requests"><img src="assets/icons/myOrders.svg" alt="" /><span>طلباتي</span></button>
+                <button data-go="search"><img src="assets/icons/search.svg" alt="" /><span>البحث</span></button>
+                <button class="on"><img src="assets/icons/selectedHome.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen has-shot" id="ai-assistant">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/assistant.png" alt="" />
+                <button class="hotspot hs-ai-back" type="button" data-go="client-home"></button>
+                <button class="hotspot hs-ai-mic" data-hid="btn-ai-mic" type="button" data-go="ai-record"></button>
+                <button class="hotspot hs-ai-analyze" data-hid="btn-ai-analyze" type="button" data-go="ai-analyze"></button>
+              </div>
+              <div class="html-ui">
+              <div class="ai-head">
+                <button class="ai-back" data-go="client-home" type="button"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>المساعد الذكي</h2>
+              </div>
+              <div class="scroll ai-body">
+                <h1 class="ai-title">وصّف مشكلتك وخلي المساعد الذكي يحلل ونقترح لك الخبراء المناسبين</h1>
+                <div class="ai-box" id="ai-text-box">
+                  <img class="ai-spark" src="assets/icons/ai.svg" alt="" />
+                  <p id="ai-problem-preview">واجهت مشكلة في منزلي عندما تعطل جهاز التكييف في منتصف الصيف، كانت الحرارة لا تطاق.</p>
+                </div>
+              </div>
+              <div class="ai-bottom">
+                <button class="ai-icon-btn" data-hid="btn-ai-mic" type="button" data-go="ai-record"><img src="assets/icons/microphone.svg" alt="" /></button>
+                <button class="btn ai-analyze" data-hid="btn-ai-analyze" type="button" data-go="ai-analyze">حلّل <img src="assets/icons/ai.svg" alt="" /></button>
+              </div>
+              </div>
+            </section>
+
+            <section class="screen has-shot" id="ai-record">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/record.png" alt="" />
+                <button class="hotspot hs-ai-back" type="button" data-go="ai-assistant"></button>
+                <button class="hotspot hs-ai-stop" data-hid="btn-ai-stop" type="button" data-go="ai-analyze"></button>
+                <div class="shot-rec-time" data-hid="rec-time">00:00</div>
+              </div>
+              <div class="html-ui">
+              <div class="ai-head">
+                <button class="ai-back" data-go="ai-assistant" type="button"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>المساعد الذكي</h2>
+              </div>
+              <div class="scroll ai-body ai-center">
+                <h1 class="ai-title">وصّف مشكلتك وخلي المساعد الذكي يحلل ونقترح لك الخبراء المناسبين</h1>
+                <div class="rec-orb" id="rec-orb">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/>
+                    <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0" stroke="#fff" stroke-width="1.8" fill="none"/>
+                    <path d="M12 17v3M9 20h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="rec-time" data-hid="rec-time">00:00</div>
+                <div class="rec-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="ai-bottom rec-actions">
+                <button class="ai-icon-btn stop" data-hid="btn-ai-stop" type="button" data-go="ai-analyze"><span></span></button>
+                <button class="ai-icon-btn" type="button" aria-label="لوحة المفاتيح">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.7" stroke-linecap="round">
+                    <rect x="2.5" y="6.5" width="19" height="12" rx="2"/>
+                    <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 13.5h.01M10 13.5h.01M14 13.5h.01M18 13.5h.01M8 17h8"/>
+                  </svg>
+                </button>
+              </div>
+              </div>
+            </section>
+
+            <section class="screen has-shot" id="ai-analyze">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/analyze.png" alt="" />
+                <button class="hotspot hs-ai-back" type="button" data-go="ai-assistant"></button>
+              </div>
+              <div class="html-ui">
+              <div class="ai-head">
+                <button class="ai-back" data-go="ai-assistant" type="button"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>المساعد الذكي</h2>
+              </div>
+              <div class="scroll ai-body">
+                <h1 class="ai-title">وصّف مشكلتك وخلي المساعد الذكي يحلل ونقترح لك الخبراء المناسبين</h1>
+                <div class="ai-box blur">
+                  <img class="ai-spark" src="assets/icons/ai.svg" alt="" />
+                  <p>واجهت مشكلة في منزلي عندما تعطل جهاز التكييف في منتصف الصيف، كانت الحرارة لا تطاق.</p>
+                </div>
+                <p class="ai-status">جارِ فهم مشكلتك...</p>
+              </div>
+              <div class="ai-bottom">
+                <button class="btn ai-analyze waiting" type="button" disabled><span class="ai-spin"></span></button>
+              </div>
+              </div>
+            </section>
+
+            <section class="screen" id="ai-suggest">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/suggest.png" alt="" />
+                <button class="hotspot hs-ai-back" type="button" data-go="ai-assistant"></button>
+                <button class="hotspot hs-suggest" data-hid="suggest-ahmed" type="button" data-go="expert-profile"></button>
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <button class="back-btn" data-go="ai-assistant"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>الخبراء المناسبون</h2>
+              </div>
+              <div class="scroll no-top">
+                <div class="suggest-banner">
+                  <strong>رشّحنا لك خبراء مناسبين لحالتك</strong>
+                  <p>بناءً على وصف مشكلتك فإنك بحاجة لخبير في المواصفات هذه:</p>
+                  <div class="tags"><span>تصليح المكيفات</span><span class="tag-peach">قريب منك</span><span class="tag-mute">5 سنة خبرة</span></div>
+                </div>
+                <div class="chips nowrap">
+                  <button class="chip on">الكل</button>
+                  <button class="chip">الأعلى تقييم</button>
+                  <button class="chip">الأقرب</button>
+                </div>
+                <p class="muted" style="margin:0 4px 12px">نتائج البحث: 3</p>
+                <article class="xcard with-actions" data-hid="suggest-ahmed" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/expert-3.jpg" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.8 <small>(75شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>أحمد السعيد <img class="v-ico" src="assets/icons/verified.svg" alt="" /></h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> تصليح المكيفات</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">5 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تنظيف الوحدات</span><span class="tag-peach">تركيب</span><span class="tag-mute">صيانة</span></div>
+                  <div class="xcard-actions">
+                    <button type="button" class="xact xact-req" data-go="request-service"><img src="assets/icons/requestDoc.svg" alt="" /> اطلب خدمة</button>
+                    <button type="button" class="xact xact-msg" data-go="chat"><img src="assets/icons/messages.svg" alt="" /> ارسل رسالة</button>
+                  </div>
+                </article>
+                <article class="xcard with-actions" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>محمد علي <img class="v-ico" src="assets/icons/verified.svg" alt="" /></h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> الكهربائي</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تمديدات</span><span class="tag-peach">لوحات التحكم</span><span class="tag-mute">قواطع</span></div>
+                  <div class="xcard-actions">
+                    <button type="button" class="xact xact-req" data-go="request-service"><img src="assets/icons/requestDoc.svg" alt="" /> اطلب خدمة</button>
+                    <button type="button" class="xact xact-msg" data-go="chat"><img src="assets/icons/messages.svg" alt="" /> ارسل رسالة</button>
+                  </div>
+                </article>
+                <article class="xcard with-actions" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.9 <small>(128شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>عمر خليل</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> السباكة</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">8 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 2 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تسريبات</span><span class="tag-peach">تمديدات مياه</span></div>
+                  <div class="xcard-actions">
+                    <button type="button" class="xact xact-req" data-go="request-service"><img src="assets/icons/requestDoc.svg" alt="" /> اطلب خدمة</button>
+                    <button type="button" class="xact xact-msg" data-go="chat"><img src="assets/icons/messages.svg" alt="" /> ارسل رسالة</button>
+                  </div>
+                </article>
+              </div>
+              </div>
+            </section>
+
+            <section class="screen" id="search">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/search.png" alt="" />
+                <input class="shot-search-input" data-hid="in-search" placeholder="" readonly />
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <h2>البحث</h2>
+              </div>
+              <div class="scroll no-top with-nav">
+                <div class="search-pill">
+                  <img src="assets/icons/search.svg" alt="" />
+                  <input data-hid="in-search" placeholder="ابحث عن كهربائي، سباك، دهان، او ابحث عن اسم خبير ..." readonly />
+                </div>
+              </div>
+              </div>
+              <nav class="tabbar">
+                <button data-go="client-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button data-go="client-requests"><img src="assets/icons/myOrders.svg" alt="" /><span>طلباتي</span></button>
+                <button class="on"><img src="assets/icons/selectedSearch.svg" alt="" /><span>البحث</span></button>
+                <button data-go="client-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="search-results">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/results.png" alt="" />
+                <input class="shot-search-input" data-hid="in-search-q" value="محمد" readonly />
+                <button class="hotspot hs-result" data-hid="result-salem" type="button" data-go="expert-profile"></button>
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <h2>البحث</h2>
+              </div>
+              <div class="scroll no-top with-nav">
+                <div class="search-pill">
+                  <img src="assets/icons/search.svg" alt="" />
+                  <input data-hid="in-search-q" value="محمد" readonly />
+                  <button class="search-clear" type="button" data-go="search"><img src="assets/icons/x-close.svg" alt="" /></button>
+                </div>
+                <div class="chips nowrap">
+                  <button class="chip on">الكل</button>
+                  <button class="chip">كل التخصصات</button>
+                  <button class="chip">الأعلى تقييم</button>
+                  <button class="chip">الأقرب</button>
+                </div>
+                <p class="muted" style="margin:4px 4px 12px">نتائج البحث: 3</p>
+                <article class="xcard" data-hid="result-salem" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/home-c1.png" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>محمد سالم</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> تصليح المكيفات</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 1 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تنظيف الوحدات</span><span class="tag-peach">تركيب</span></div>
+                </article>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/expert-3.jpg" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>محمد علي <img class="v-ico" src="assets/icons/verified.svg" alt="" /></h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> الكهربائي</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 2 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تمديدات</span><span class="tag-peach">لوحات التحكم</span></div>
+                </article>
+                <article class="xcard" data-go="expert-profile">
+                  <button class="fav-clip" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+                  <div class="xcard-top">
+                    <div class="photo"><img src="assets/design/photos/expert-3.jpg" alt="" /><div class="rate-bar"><img src="assets/icons/star.svg" alt="" /> 4.5 <small>(50شخص)</small></div></div>
+                    <div class="xcard-meta">
+                      <h4>محمد الطيب</h4>
+                      <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> السباكة</div>
+                      <div class="meta-pair">
+                        <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">4 سنة خبرة</span></span>
+                        <span class="meta-item"><img src="assets/icons/distance.svg" alt="" /><span class="meta-txt">يبعد 3 كم</span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tags"><span>تسريبات</span><span class="tag-peach">تمديدات مياه</span></div>
+                </article>
+              </div>
+              </div>
+              <nav class="tabbar">
+                <button data-go="client-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button data-go="client-requests"><img src="assets/icons/myOrders.svg" alt="" /><span>طلباتي</span></button>
+                <button class="on"><img src="assets/icons/selectedSearch.svg" alt="" /><span>البحث</span></button>
+                <button data-go="client-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="expert-profile">
+              <div class="shot-ui">
+                <div class="shot-scroll">
+                  <img src="assets/design/profile-full.png" alt="" />
+                </div>
+                <button class="hotspot hs-ai-back" type="button" data-go="ai-suggest"></button>
+                <button class="hotspot hs-request" data-hid="btn-request" type="button" data-go="request-service"></button>
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <button class="back-btn" data-go="ai-suggest" type="button"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>أحمد السعيد</h2>
+                <button class="cover-btn fav" type="button"><img src="assets/icons/heartOutline.svg" alt="" /></button>
+              </div>
+              <div class="scroll no-top exp-sheet">
+                <div class="exp-info">
+                  <div class="exp-thumb">
+                    <img src="assets/design/photos/expert-3.jpg" alt="" />
+                  </div>
+                  <div class="exp-copy">
+                    <div class="spec"><img src="assets/icons/speciality.svg" alt="" /> تصليح المكيفات</div>
+                    <div class="exp-rate"><img src="assets/icons/star.svg" alt="" /> 4.8 <small>(75شخص)</small></div>
+                    <div class="exp-stats">
+                      <span class="meta-item"><img src="assets/icons/experience.svg" alt="" /><span class="meta-txt">5 سنوات خبرة</span></span>
+                      <span><img src="assets/icons/myOrders.svg" alt="" /> 15 خدمة مكتملة</span>
+                    </div>
+                  </div>
+                </div>
+                <h4 class="sec-title">نبذة عني</h4>
+                <p class="bio-p" id="ahmed-bio">شغوف بصيانة أجهزة التكييف والتبريد، تخرّجت من المعهد التقني وأعمل بأحدث المعدات لأضمن تبريد مريح وآمن في منزلك.</p>
+                <h4 class="sec-title">المهارات والخدمات التي أقدمها</h4>
+                <div class="skill-wrap">
+                  <span>تنظيف وحدات التكييف</span>
+                  <span>تركيب تكييفات جديدة</span>
+                  <span>صيانة تكييفات هوائية</span>
+                  <span>استبدال قطع الغيار التالفة</span>
+                  <span>إصلاح الأعطال الكهربائية</span>
+                </div>
+                <div class="section-h" id="expert-gallery"><h3>معرض الأعمال</h3><span>المزيد</span></div>
+                <div class="work-row">
+                  <img src="assets/design/photos/home-c1.png" alt="" />
+                  <img src="assets/design/photos/expert-3.jpg" alt="" />
+                  <img src="assets/design/photos/ahmed-thumb.png" alt="" />
+                </div>
+              </div>
+              <div class="exp-foot">
+                <button class="msg-link" type="button" data-go="chat"><img src="assets/icons/messages.svg" alt="" /> ارسل رسالة</button>
+                <button class="btn" data-hid="btn-request" data-go="request-service">اطلب خدمة</button>
+              </div>
+              </div>
+            </section>
+
+            <section class="screen has-shot" id="request-service">
+              <div class="shot-ui">
+                <img class="shot-fill" src="assets/design/request.png" alt="" />
+                <button class="hotspot hs-ai-back" type="button" data-go="expert-profile"></button>
+                <textarea class="shot-problem" data-hid="in-problem" readonly placeholder=""></textarea>
+                <button class="hotspot hs-submit" data-hid="btn-submit-request" type="button"></button>
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <button class="back-btn" data-go="expert-profile"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>طلب خدمة</h2>
+              </div>
+              <div class="scroll no-top">
+                <div class="label">ملخص المشكلة</div>
+                <div class="textarea" id="f-problem">
+                  <textarea data-hid="in-problem" readonly placeholder="اكتب وصفا للمشكلة هنا"></textarea>
+                </div>
+                <div class="dt-row">
+                  <div>
+                    <div class="label">التاريخ</div>
+                    <div class="field"><img class="lead" src="assets/icons/date.svg" alt="" /><input value="16/09/2025" readonly /></div>
+                  </div>
+                  <div>
+                    <div class="label">الوقت</div>
+                    <div class="field"><img class="lead" src="assets/icons/time.svg" alt="" /><input value="03:30 ص" readonly /></div>
+                  </div>
+                </div>
+                <div class="label">العنوان</div>
+                <div class="field"><img class="lead" src="assets/icons/locations.svg" alt="" /><input value="الرياض ، الحي السعودي ، شارع السعوديين" readonly /><img class="trail" src="assets/icons/chevronLeft.svg" alt="" /></div>
+                <div class="label">أرفق صور (اختياري)</div>
+                <div class="attach-row">
+                  <button class="attach-add" type="button"><img src="assets/icons/outlineCamera.svg" alt="" /> ارفق الصور</button>
+                  <div class="attach-slot empty"></div>
+                  <div class="attach-slot empty"></div>
+                  <div class="attach-slot empty"></div>
+                </div>
+                <button class="btn" data-hid="btn-submit-request" style="margin-top:22px">ارسل طلب</button>
+              </div>
+              </div>
+            </section>
+
+            <section class="screen shot-sticky-tab" id="client-requests">
+              <div class="shot-ui">
+                <div class="shot-scroll">
+                  <img src="assets/design/orders.png" alt="" />
+                </div>
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <button class="back-btn" data-go="client-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>طلباتي</h2>
+              </div>
+              <div class="scroll no-top with-nav">
+                <div class="chips nowrap">
+                  <button class="chip on">الكل (20)</button>
+                  <button class="chip">بانتظار القبول (10)</button>
+                  <button class="chip">قيد التنفيذ (20)</button>
+                </div>
+                <div id="client-request-list"></div>
+              </div>
+              </div>
+              <nav class="tabbar">
+                <button data-go="client-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button class="on"><img src="assets/icons/selectedMyOrders.svg" alt="" /><span>طلباتي</span></button>
+                <button data-go="search"><img src="assets/icons/search.svg" alt="" /><span>البحث</span></button>
+                <button data-go="client-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="chat">
+              <div class="page-head chat-head">
+                <button class="back-btn" id="chat-back" data-go="client-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <div class="chat-who">
+                  <h2 id="chat-title">عمر خليل</h2>
+                  <img id="chat-avatar" src="assets/avatar-omar.svg" alt="" />
+                </div>
+                <button class="more-btn" type="button" aria-label="المزيد">⋮</button>
+              </div>
+              <div class="chat-wrap">
+                <div class="bubbles" id="chat-bubbles">
+                  <div class="day">اليوم</div>
+                </div>
+                <div class="chat-input">
+                  <input id="in-chat" placeholder="اكتب رسالتك" readonly />
+                  <button class="send" id="btn-send"><img src="assets/icons/send.svg" alt="" /></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" id="notifications">
+              <div class="page-head notif-head">
+                <h2>إشعاراتي</h2>
+                <button class="back-btn" id="notif-back" data-go="client-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+              </div>
+              <div class="scroll no-top notif-sheet" id="notif-list"></div>
+            </section>
+
+            <section class="screen shot-sticky-tab" id="client-profile">
+              <div class="shot-ui">
+                <div class="shot-scroll">
+                  <div class="shot-stack">
+                    <img src="assets/design/settings.png" alt="" />
+                    <button class="hotspot hs-logout" data-hid="btn-client-logout" type="button"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="html-ui">
+              <div class="page-head">
+                <h2>الإعدادات</h2>
+              </div>
+              <div class="scroll no-top with-nav">
+                <p class="set-kicker">إدارة الملف الشخصي</p>
+                <div class="set-card">
+                  <button class="set-profile" type="button">
+                    <img src="assets/avatar-sarah.svg" alt="" />
+                    <span>
+                      <b>سارة أحمد</b>
+                      <small>sarah@example.com</small>
+                    </span>
+                    <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" />
+                  </button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/locations.svg" alt="" /></span> العناوين وأرقام التواصل <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/favourite.svg" alt="" /></span> الخبراء المفضلون <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                </div>
+                <p class="set-kicker">الأمان</p>
+                <div class="set-card">
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/lock.svg" alt="" /></span> تغيير كلمة المرور <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                </div>
+                <p class="set-kicker">التفضيلات</p>
+                <div class="set-card">
+                  <button class="set-item js-lang-toggle" type="button"><span class="set-ico"><img src="assets/icons/language.svg" alt="" /></span> اللغة <span class="set-val js-lang-label">العربية</span></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/previewProfile.svg" alt="" /></span> المظهر <span class="set-val">الفاتح</span></button>
+                </div>
+                <p class="set-kicker">عن التطبيق</p>
+                <div class="set-card">
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/privacyIcon.svg" alt="" /></span> سياسة الخصوصية <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/privacyIcon.svg" alt="" /></span> شروط الاستخدام <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/support.svg" alt="" /></span> الدعم الفني <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/rateUs.svg" alt="" /></span> قيم خبير <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/shareApp.svg" alt="" /></span> شارك التطبيق <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                </div>
+                <button class="logout-btn" data-hid="btn-client-logout" type="button">
+                  <img src="assets/icons/logout.svg" alt="" /> تسجيل الخروج
+                </button>
+              </div>
+              </div>
+              <nav class="tabbar">
+                <button class="on"><img src="assets/icons/selectedSetting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button data-go="client-requests"><img src="assets/icons/myOrders.svg" alt="" /><span>طلباتي</span></button>
+                <button data-go="search"><img src="assets/icons/search.svg" alt="" /><span>البحث</span></button>
+                <button data-go="client-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="pro-about">
+              <div class="scroll">
+                <div class="top-row">
+                  <span></span>
+                  <button type="button" class="lang js-lang-toggle" aria-label="Language"><span class="js-lang-label">العربية</span></button>
+                </div>
+                <div class="stepper" aria-hidden="true"><span class="on"></span><span></span></div>
+                <h1 class="page-title">البيانات المهنية</h1>
+                <div class="label-row">الوصف <span class="info-dot">i</span></div>
+                <div class="bio-box" id="bio-box">
+                  <textarea id="in-bio" placeholder="نبذة قصيرة تصنع انطباعًا كبيرًا! شارك مهاراتك وخبراتك، أو سجّلها بصوتك ليعرف العملاء أكثر عنك." readonly></textarea>
+                  <div class="bio-tools">
+                    <button class="mic-btn" id="btn-analyze-bio" type="button" aria-label="تحليل النبذة">
+                      <img id="analyze-icon" src="assets/icons/microphone.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+                <div class="ai-card hidden" id="ai-loading">
+                  <img src="assets/icons/ai.svg" alt="" />
+                  <div>
+                    <strong>جاري التحليل بالذكاء الاصطناعي</strong>
+                    <span>سيتم ملء الحقول تلقائياً</span>
+                  </div>
+                  <div class="ai-spin"></div>
+                </div>
+                <div class="ai-card hidden" id="ai-success">
+                  <img src="assets/icons/confirm.svg" alt="" />
+                  <strong>تم التحليل بنجاح</strong>
+                </div>
+                <div class="label">المجال</div>
+                <div class="select-field" id="f-field">
+                  <img class="lead" src="assets/icons/field.svg" alt="" />
+                  <span class="val" id="val-field"> المجال</span>
+                  <span class="chev">⌄</span>
+                </div>
+                <div class="label" style="margin-top:16px">التخصص</div>
+                <div class="select-field" id="f-spec">
+                  <img class="lead" src="assets/icons/speciality.svg" alt="" />
+                  <span class="val" id="val-spec">التخصص</span>
+                  <span class="chev">⌄</span>
+                </div>
+                <div class="label" style="margin-top:16px">سنوات الخبرة</div>
+                <div class="select-field">
+                  <img class="lead" src="assets/icons/experience.svg" alt="" />
+                  <input id="in-exp" placeholder="سنوات الخبرة" readonly />
+                </div>
+                <div class="label" style="margin-top:16px">الخدمات</div>
+                <p class="skill-hint">إضافة خدماتك</p>
+                <div class="skill-wrap" id="skill-wrap">
+                  <span class="skill-add" id="skill-add">+ إضافة خدمة</span>
+                </div>
+              </div>
+              <div class="step-bar">
+                <button class="btn" id="btn-save-pro" disabled>حفظ</button>
+              </div>
+            </section>
+
+            <section class="screen" id="pro-work">
+              <div class="scroll">
+                <div class="top-row">
+                  <span></span>
+                  <button type="button" class="lang js-lang-toggle" aria-label="Language"><span class="js-lang-label">العربية</span></button>
+                </div>
+                <div class="stepper" aria-hidden="true"><span class="on"></span><span class="on"></span></div>
+                <h1 class="page-title">صور الأعمال والمرفقات</h1>
+                <p class="subtitle">أضف صور عالية الجودة لأعمالك وشهاداتك المهنية لتعزيز حسابك</p>
+                <div class="work-block" style="margin-top:24px">
+                  <h4>صور الأعمال</h4>
+                  <p>أضف صورًا من أعمالك السابقة (PNG، JPEG, JPG)</p>
+                  <div class="work-add" id="btn-add-images">إضافة صور</div>
+                  <div class="work-thumbs" id="work-images"></div>
+                </div>
+                <div class="work-divider"></div>
+                <div class="work-block">
+                  <h4>المرفقات</h4>
+                  <p>ملفات PDF أو مستندات أو شهادات تدعم ملفك المهني.</p>
+                  <div class="work-add" id="btn-add-files">إضافة ملف</div>
+                  <div class="work-thumbs" id="work-files"></div>
+                </div>
+              </div>
+              <div class="step-bar">
+                <div class="row">
+                  <button class="btn ghost" data-go="pro-about">رجوع</button>
+                  <button class="btn grow" id="btn-next-work" disabled>التالي</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" id="login">
+              <div class="scroll">
+                <div class="top-row">
+                  <button class="back-btn" data-go="role"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                  <button type="button" class="lang js-lang-toggle" aria-label="Language"><span class="js-lang-label">العربية</span></button>
+                </div>
+                <h1 class="title">أهلاً بك</h1>
+                <p class="subtitle">أنشئ حسابك لاستخدام جميع ميزات التطبيق بسهولة وفي خطوات بسيطة.</p>
+                <div class="label">البريد الإلكتروني</div>
+                <div class="field" id="f-login-email"><img class="lead" src="assets/icons/email.svg" alt="" /><input id="in-login-email" placeholder="أدخل بريدك الإلكتروني" readonly /></div>
+                <div class="label">كلمة المرور</div>
+                <div class="field" id="f-login-pass"><img class="lead" src="assets/icons/lock.svg" alt="" /><input id="in-login-pass" type="password" placeholder="أدخل كلمة المرور" readonly /><img class="lead" src="assets/icons/eyeClose.svg" alt="" /></div>
+                <p class="link" style="text-align:start;font-size:13px;margin:10px 0 18px">نسيت كلمة المرور؟</p>
+                <button class="btn" id="btn-login" data-go="provider-home">تسجيل الدخول</button>
+                <div class="divider-or">أو سجل بسهولة باستخدام</div>
+                <div class="social"><img src="assets/icons/google.svg" alt="" /> سجل باستخدام حساب Google</div>
+                <p class="foot-prompt">ليس لديك حساب؟ <span class="link" data-go="signup">إنشاء حساب</span></p>
+              </div>
+            </section>
+
+            <section class="screen fade" id="provider-home">
+              <div class="home-blue">
+                <div class="row">
+                  <div class="home-user">
+                    <img src="assets/avatar-omar.svg" alt="" />
+                    <div>
+                      <div class="hi">حياك الله 👋</div>
+                      <div class="nm">عمر خليل</div>
+                    </div>
+                  </div>
+                  <button class="bell-white" id="btn-prov-bell" data-go="provider-notifications" type="button">
+                    <img src="assets/icons/notification.svg" alt="" />
+                    <span class="dot hidden" id="prov-bell-dot"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="home-body">
+                <div id="home-pending">
+                  <div class="review-card">
+                    <img src="assets/icons/pendingAccount.png" alt="" />
+                    <div>
+                      <strong>حسابك قيد المراجعة حالياً</strong>
+                      <span>نحن نتحقق من بياناتك، سيتم تفعيل حسابك قريباً</span>
+                    </div>
+                  </div>
+                  <div class="stat-2">
+                    <div class="stat-tile">
+                      <div class="stat-ico gold"><img src="assets/icons/review.svg" alt="" /></div>
+                      <div class="lbl">متوسط التقييم</div>
+                      <div class="val">0.0</div>
+                    </div>
+                    <div class="stat-tile">
+                      <div class="stat-ico blue"><img src="assets/icons/numberOfOrders.svg" alt="" /></div>
+                      <div class="lbl">عدد الخدمات</div>
+                      <div class="val">0 خدمة</div>
+                    </div>
+                  </div>
+                  <div class="support-card">
+                    <div class="txt">
+                      <strong>فيه عندك سؤال؟</strong>
+                      <span>تواصل مع الدعم الفني ›</span>
+                    </div>
+                    <img src="assets/icons/italicSupport.svg" alt="" />
+                  </div>
+                  <div class="steps-title">خطوات تفعيل الحساب</div>
+                  <div class="steps-card">
+                    <div class="step-item">
+                      <div class="step-rail">
+                        <div class="step-dot ok"><img src="assets/icons/confirm.svg" alt="" /></div>
+                        <div class="step-line ok"></div>
+                      </div>
+                      <div>
+                        <h4 class="ok">البيانات والمرفقات</h4>
+                        <p>تم استلام البيانات والخدمات بنجاح</p>
+                      </div>
+                    </div>
+                    <div class="step-item">
+                      <div class="step-rail">
+                        <div class="step-dot run"><img src="assets/icons/reviewData.svg" alt="" /></div>
+                        <div class="step-line"></div>
+                      </div>
+                      <div>
+                        <h4 class="run">مراجعة البيانات</h4>
+                        <p>جاري التحقق من الهوية والشهادات</p>
+                      </div>
+                    </div>
+                    <div class="step-item">
+                      <div class="step-rail">
+                        <div class="step-dot wait"><img src="assets/icons/myOrders.svg" alt="" /></div>
+                      </div>
+                      <div>
+                        <h4 class="wait">بدء استقبال الخدمات</h4>
+                        <p>سيصلك اشعار فور تفعيل حسابك</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="home-active" class="hidden">
+                  <div class="done-card">
+                    <div>
+                      <div class="k">إجمالي الخدمات المكتملة</div>
+                      <div class="n">12 <span>خدمة</span></div>
+                    </div>
+                    <div class="growth"><img src="assets/icons/growthRate.svg" alt="" /><b>+12%</b> هذا الشهر</div>
+                  </div>
+                  <div class="stat-2">
+                    <div class="stat-tile">
+                      <div class="stat-ico gold"><img src="assets/icons/review.svg" alt="" /></div>
+                      <div class="lbl">متوسط التقييم</div>
+                      <div class="val">4.9</div>
+                    </div>
+                    <div class="stat-tile">
+                      <div class="stat-ico blue"><img src="assets/icons/numberOfOrders.svg" alt="" /></div>
+                      <div class="lbl">عدد الخدمات</div>
+                      <div class="val">12 خدمة</div>
+                    </div>
+                  </div>
+                  <div class="support-card">
+                    <div class="txt">
+                      <strong>فيه عندك سؤال؟</strong>
+                      <span>تواصل مع الدعم الفني ›</span>
+                    </div>
+                    <img src="assets/icons/italicSupport.svg" alt="" />
+                  </div>
+                  <div class="sec-row">
+                    <h3>خدماتك الأخيرة</h3>
+                    <span class="more" data-go="my-services">المزيد ›</span>
+                  </div>
+                  <div id="home-recent-list"></div>
+                </div>
+              </div>
+              <nav class="tabbar">
+                <button data-go="provider-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button data-go="my-services"><img src="assets/icons/myOrders.svg" alt="" /><span>خدماتي</span></button>
+                <button class="on"><img src="assets/icons/selectedHome.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="provider-profile">
+              <div class="page-head">
+                <button class="back-btn" data-go="provider-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>الإعدادات</h2>
+              </div>
+              <div class="scroll no-top with-nav">
+                <p class="set-kicker">إدارة الملف الشخصي</p>
+                <div class="set-card">
+                  <button class="set-profile" type="button">
+                    <img src="assets/avatar-omar.svg" alt="" />
+                    <span>
+                      <b>عمر خليل</b>
+                      <small>omar@example.com</small>
+                    </span>
+                    <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" />
+                  </button>
+                </div>
+                <div class="set-card">
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/person.svg" alt="" /></span> المعلومات الشخصية <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/field.svg" alt="" /></span> البيانات المهنية <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/outlineCamera.svg" alt="" /></span> صور الأعمال والمرفقات <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/locations.svg" alt="" /></span> العناوين <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/previewProfile.svg" alt="" /></span> معاينة صفحتك الشخصية <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" id="btn-open-stats" data-go="provider-stats" type="button"><span class="set-ico"><img src="assets/icons/stats.svg" alt="" /></span> الإحصائيات <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                </div>
+                <p class="set-kicker">الأمان</p>
+                <div class="set-card">
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/lock.svg" alt="" /></span> تغيير كلمة المرور <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item danger" type="button"><span class="set-ico"><img src="assets/icons/x-close.svg" alt="" /></span> حذف الحساب <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                </div>
+                <p class="set-kicker">التفضيلات</p>
+                <div class="set-card">
+                  <button class="set-item js-lang-toggle" type="button"><span class="set-ico"><img src="assets/icons/language.svg" alt="" /></span> اللغة <span class="set-val js-lang-label">العربية</span></button>
+                </div>
+                <p class="set-kicker">عن التطبيق</p>
+                <div class="set-card">
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/privacyIcon.svg" alt="" /></span> سياسة الخصوصية والأحكام <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/support.svg" alt="" /></span> الدعم الفني <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/rateUs.svg" alt="" /></span> قيمنا <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                  <button class="set-item" type="button"><span class="set-ico"><img src="assets/icons/shareApp.svg" alt="" /></span> شارك التطبيق <img class="set-chev" src="assets/icons/chevronLeft.svg" alt="" /></button>
+                </div>
+                <button class="logout-btn" id="btn-logout" type="button">
+                  <img src="assets/icons/logout.svg" alt="" /> تسجيل الخروج
+                </button>
+              </div>
+              <nav class="tabbar">
+                <button class="on"><img src="assets/icons/selectedSetting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button data-go="my-services"><img src="assets/icons/myOrders.svg" alt="" /><span>خدماتي</span></button>
+                <button data-go="provider-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="provider-stats">
+              <div class="page-head">
+                <button class="back-btn" id="stats-back" data-go="provider-profile"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>الإحصائيات</h2>
+              </div>
+              <div class="scroll no-top">
+                <div class="stat-hero">
+                  <div class="growth-pill"><img src="assets/icons/growthRate.svg" alt="" /> +12% هذا الشهر</div>
+                  <div class="k">إجمالي الخدمات المكتملة</div>
+                  <div class="n">12 <span>خدمة</span></div>
+                </div>
+                <div class="stat-3">
+                  <div class="stat-mini">
+                    <div class="stat-ico blue"><img src="assets/icons/numberOfOrders.svg" alt="" /></div>
+                    <div class="lbl">إجمالي الخدمات</div>
+                    <div class="val">12 خدمة</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-ico gold"><img src="assets/icons/review.svg" alt="" /></div>
+                    <div class="lbl">متوسط التقييم</div>
+                    <div class="val">4.9</div>
+                  </div>
+                  <div class="stat-mini">
+                    <div class="stat-ico peach"><img src="assets/icons/acceptRate.svg" alt="" /></div>
+                    <div class="lbl">معدل القبول</div>
+                    <div class="val">80%</div>
+                  </div>
+                </div>
+                <div class="sec-row">
+                  <h3>أحدث الآراء</h3>
+                  <span class="more">المزيد</span>
+                </div>
+                <article class="opinion-card">
+                  <div class="op-top">
+                    <div class="who"><img src="assets/avatar-sarah.svg" alt="" /><span><b>سارة أحمد</b><small>10 أكتوبر, 2025</small></span></div>
+                    <span class="rate">4.9 <img src="assets/icons/star.svg" alt="" /></span>
+                  </div>
+                  <p>لقد كانت تجربتي مع مزود الخدمة رائعة! الخدمة كانت سريعة وفعالة، وكنت راضيًا تمامًا عن الدعم الذي تلقيته.</p>
+                </article>
+                <article class="opinion-card">
+                  <div class="op-top">
+                    <div class="who"><img src="assets/avatar-omar.svg" alt="" /><span><b>محمد علي</b><small>3 أكتوبر, 2025</small></span></div>
+                    <span class="rate">5.0 <img src="assets/icons/star.svg" alt="" /></span>
+                  </div>
+                  <p>شغل نظيف والتزم بالموعد. أصلحت اللوحة بسرعة ووضّح لي المشكلة من البداية.</p>
+                </article>
+                <article class="opinion-card">
+                  <div class="op-top">
+                    <div class="who"><img src="assets/avatar-sarah.svg" alt="" /><span><b>خالد سعيد</b><small>28 سبتمبر, 2025</small></span></div>
+                    <span class="rate">4.8 <img src="assets/icons/star.svg" alt="" /></span>
+                  </div>
+                  <p>تعامل راقي والأسعار واضحة. أنصح فيه لأي صيانة كهرباء في المنزل.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="screen" id="my-services">
+              <div class="page-head plain">
+                <h2>خدماتي</h2>
+              </div>
+              <div class="scroll no-top with-nav">
+                <div class="chips-row" id="ms-filters">
+                  <button class="on" data-filter="all">الكل (4)</button>
+                  <button data-filter="new">طلب خدمة جديد (1)</button>
+                  <button data-filter="progress">قيد التنفيذ (1)</button>
+                </div>
+                <div id="my-services-list"></div>
+              </div>
+              <nav class="tabbar">
+                <button data-go="provider-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button class="on"><img src="assets/icons/selectedMyOrders.svg" alt="" /><span>خدماتي</span></button>
+                <button data-go="provider-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="requests">
+              <div class="page-head">
+                <button class="back-btn" data-go="provider-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>الطلبات</h2>
+              </div>
+              <div class="scroll no-top with-nav" id="provider-request-list"></div>
+              <nav class="tabbar">
+                <button data-go="provider-profile"><img src="assets/icons/setting.svg" alt="" /><span>الإعدادات</span></button>
+                <button data-go="chat"><img src="assets/icons/messages.svg" alt="" /><span>الرسائل</span></button>
+                <button class="on"><img src="assets/icons/myOrders.svg" alt="" /><span>خدماتي</span></button>
+                <button data-go="provider-home"><img src="assets/icons/home.svg" alt="" /><span>الرئيسية</span></button>
+              </nav>
+            </section>
+
+            <section class="screen" id="request-details">
+              <div class="page-head">
+                <button class="back-btn" id="details-back" data-go="provider-notifications"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2 id="details-title">طلب خدمة جديدة</h2>
+              </div>
+              <div class="details-scroll">
+                <div class="info-card">
+                  <h3>معلومات العميل</h3>
+                  <div class="client-row">
+                    <div class="left">
+                      <img class="av" src="assets/avatar-sarah.svg" alt="" />
+                      <strong>سارة أحمد</strong>
+                    </div>
+                    <button class="msg-btn" id="btn-send-msg" type="button"><img src="assets/icons/messages.svg" alt="" /> إرسال رسالة</button>
+                  </div>
+                </div>
+                <div class="block-card">
+                  <div class="oid">
+                    <span>رقم الطلب #2220255</span>
+                    <span class="pill blue" id="details-status">الحالة: طلب خدمة جديد</span>
+                  </div>
+                  <div class="k">ملخص المشكلة</div>
+                  <p class="v">عندي مشكلة في التمديدات الكهربائية بالمنزل وأحتاج فحص اللوحة والأحمال. أبي فني يراجع القواطع ويتأكد ما فيه خطر.</p>
+                  <div class="ms-grid">
+                    <div>
+                      <div class="k">التاريخ</div>
+                      <div class="v">23/4/2025</div>
+                    </div>
+                    <div>
+                      <div class="k">الوقت</div>
+                      <div class="v">05:30 ص</div>
+                    </div>
+                  </div>
+                  <div class="k">العنوان</div>
+                  <div class="map-box">
+                    <img src="assets/media/map-suwaidi.png" alt="خريطة الموقع" />
+                    <span class="map-pin"><img src="assets/icons/mapLocation.svg" alt="" /></span>
+                    <button type="button">العنوان على الخريطة</button>
+                  </div>
+                  <div class="v">الرياض، حي السويدي، شارع السويدي</div>
+                  <div class="k" style="margin-top:8px">الصور المرفقة</div>
+                  <div class="attach-row">
+                    <img class="file-thumb" src="assets/media/attach-panel.png" alt="لوحة الكهرباء" />
+                    <img class="file-thumb" src="assets/media/attach-outlet.png" alt="تمديدات كهربائية" />
+                  </div>
+                </div>
+              </div>
+              <div class="details-actions" id="details-actions-new">
+                <button class="ghost-txt" type="button">رفض</button>
+                <button class="btn" id="btn-accept" type="button">قبول طلب الخدمة</button>
+              </div>
+              <div class="details-actions hidden" id="details-actions-progress">
+                <button class="ghost-txt" type="button">إلغاء الخدمة</button>
+                <button class="btn finish-btn" id="btn-finish-service" type="button"><img src="assets/icons/confirm.svg" alt="" /> إنهاء الخدمة</button>
+              </div>
+            </section>
+
+            <section class="screen" id="active-service">
+              <div class="page-head">
+                <button class="back-btn" data-go="provider-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+                <h2>خدمة قيد التنفيذ</h2>
+              </div>
+              <div class="scroll no-top">
+                <div class="accepted-banner">قبلت طلب سارة أحمد للخدمات الكهربائية.</div>
+                <div class="xcard">
+                  <div class="xcard-top">
+                    <div class="avatar sarah">س</div>
+                    <div class="xcard-meta">
+                      <h4>سارة أحمد</h4>
+                      <div class="meta">قيد التنفيذ</div>
+                      <span class="badge ok">مقبول</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="service-row">
+                  <div>
+                    <strong>الخدمات الكهربائية</strong>
+                    <div class="muted">25 أغسطس 2026 · 10:00 ص</div>
+                  </div>
+                </div>
+                <button class="btn" data-go="chat" style="margin-top:18px">فتح المحادثة</button>
+              </div>
+            </section>
+
+            <section class="screen fade" id="success">
+              <div class="scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff">
+                <div class="ok-circle"><img src="assets/icons/addOrderSuccess.svg" alt="" /></div>
+                <h2 class="title" style="font-size:18px;margin:8px 0">تم إرسال طلبك بنجاح!</h2>
+                <p class="subtitle">أرسلنا طلبك إلى عمر خليل ورده قريب إن شاءالله</p>
+                <button class="btn" data-go="client-home" style="margin-top:22px;max-width:280px">العودة للرئيسية</button>
+              </div>
+            </section>
+
+            <section class="screen" id="provider-notifications">
+              <div class="page-head notif-head">
+                <h2>إشعاراتي</h2>
+                <button class="back-btn" data-go="provider-home"><span><img src="assets/icons/chevronLeft.svg" alt="" /></span></button>
+              </div>
+              <div class="scroll no-top notif-sheet" id="prov-notif-list"></div>
+            </section>
+          </div>
+
+          <div class="overlay" id="complete-overlay">
+            <div class="sheet-card complete-sheet">
+              <div class="ok-circle"><img src="assets/icons/addOrderSuccess.svg" alt="" /></div>
+              <div class="stars">✦ ★ ✦</div>
+              <h2>الله يعطيك العافية، الخدمة اكتملت!</h2>
+              <p class="subtitle">أرسلنا إشعار للعميل عشان يقيم تجربته معك</p>
+              <button class="btn" id="btn-complete-ok" style="margin-top:18px">العودة لخدماتي</button>
+            </div>
+          </div>
+          <div class="overlay" id="confirm-overlay">
+            <img class="shot-success" src="assets/design/success.png" alt="" />
+            <button class="hotspot hs-confirm-ok" id="btn-confirm-ok-shot" type="button"></button>
+            <div class="sheet-card success-sheet">
+              <div class="ok-circle confetti"><img src="assets/icons/addOrderSuccess.svg" alt="" /></div>
+              <h2 class="title" style="font-size:18px;margin-bottom:8px">تم إرسال طلبك بنجاح!</h2>
+              <p class="subtitle">أرسلنا طلبك إلى أحمد السعيد ورده قريب إن شاءالله</p>
+              <div class="appt-box">
+                <span>الموعد:</span>
+                <b>12 ديسمبر ، 08:00 صباحاً</b>
+              </div>
+              <button class="btn" id="btn-confirm-ok" style="margin-top:18px">العودة للرئيسية</button>
+              <button class="btn ghost-msg" id="btn-confirm-msg" style="margin-top:10px" type="button"><img src="assets/icons/messages.svg" alt="" /> ارسل رسالة لأحمد السعيد</button>
+            </div>
+          </div>
+          <div class="vo-caption" id="vo-caption" hidden></div>
+          <div class="vo-gate" id="vo-gate" hidden>
+            <button type="button" id="vo-gate-btn">تشغيل مع التعليق الصوتي</button>
+            <p>المتصفح يحتاج ضغطة عشان يشغّل الصوت</p>
+            <button type="button" class="skip" id="vo-gate-skip">متابعة بدون صوت</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="dock" id="dock">
+      <h3>ديمو خبير</h3>
+      <button type="button" class="alt js-lang-toggle" id="dock-lang"><span class="js-lang-label">العربية</span></button>
+      <button type="button" id="start-client-demo">تشغيل فلو العميل</button>
+      <button type="button" id="start-provider-demo">تشغيل فلو الخبير</button>
+    </aside>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
