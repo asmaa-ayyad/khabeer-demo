@@ -937,13 +937,11 @@ function renderClientOrders() {
   const expert = state.request?.provider || t("name.ahmed");
   const issue = state.request?.problem || t("problem.ac");
   const who = t("ms.expert");
-  const avatar = "assets/design/photos/expert-3.jpg";
-  const photo2 = "assets/design/photos/home-c1.png";
   list.innerHTML = [
     myServiceCard("progress", expert, false, {
       whoLabel: who,
       problem: issue,
-      avatar,
+      avatar: "assets/design/photos/expert-3.jpg",
       order: "2220255",
       spec: t("spec.acFix"),
       verified: true,
@@ -951,7 +949,7 @@ function renderClientOrders() {
     myServiceCard("new", t("name.mohammed"), false, {
       whoLabel: who,
       problem: t("problem.ac"),
-      avatar: photo2,
+      avatar: "assets/design/photos/expert-mohammed-ali.png",
       order: "2220256",
       label: t("orders.wait"),
       spec: t("spec.electrical"),
@@ -959,14 +957,14 @@ function renderClientOrders() {
     }),
     myServiceCard("done", t("name.omar"), false, {
       whoLabel: who,
-      avatar: photo2,
+      avatar: "assets/design/photos/expert-omar.png",
       order: "2220257",
       spec: t("spec.plumb"),
     }),
     myServiceCard("cancel", t("name.khaled"), false, {
       whoLabel: who,
       reason: t("orders.cancelReason"),
-      avatar,
+      avatar: "assets/design/photos/expert-khaled.png",
       order: "2220258",
       spec: t("spec.telecom"),
     }),
@@ -988,28 +986,28 @@ function renderMyServices(filter = "all") {
       name: liveKey === "new" ? clientName() : t("name.engMohammed"),
       clickable: liveKey === "new",
       order: "2220255",
-      avatar: liveKey === "new" ? "assets/avatar-sarah.svg" : "assets/avatar-omar.svg",
+      avatar: liveKey === "new" ? "assets/avatar-sarah.svg" : "assets/design/photos/expert-mohammed-ali.png",
     },
     {
       key: "progress",
       name: liveKey === "progress" ? clientName() : t("name.engMohammed"),
       clickable: liveKey === "progress",
       order: "2220255",
-      avatar: liveKey === "progress" ? "assets/avatar-sarah.svg" : "assets/avatar-omar.svg",
+      avatar: liveKey === "progress" ? "assets/avatar-sarah.svg" : "assets/design/photos/expert-mohammed-ali.png",
     },
     {
       key: "done",
       name: liveKey === "done" ? clientName() : t("name.engMohammed"),
       clickable: liveKey === "done",
       order: "2220255",
-      avatar: liveKey === "done" ? "assets/avatar-sarah.svg" : "assets/avatar-omar.svg",
+      avatar: liveKey === "done" ? "assets/avatar-sarah.svg" : "assets/design/photos/expert-mohammed-ali.png",
     },
     {
       key: "cancel",
       name: t("name.engMohammed"),
       clickable: false,
       order: "2220255",
-      avatar: "assets/avatar-omar.svg",
+      avatar: "assets/design/photos/expert-mohammed-ali.png",
       reason: t("notif.pCancelBody"),
     },
   ];
@@ -1122,8 +1120,12 @@ function renderChat() {
   const title = $("#chat-title");
   const back = $("#chat-back");
   const avatar = $("#chat-avatar");
-  if (title) title.textContent = providerView ? clientName() : providerName();
-  if (avatar) avatar.src = providerView ? "assets/avatar-sarah.svg" : "assets/avatar-omar.svg";
+  if (title) title.textContent = providerView ? clientName() : (state.request?.provider || providerName());
+  if (avatar) {
+    if (providerView) avatar.src = "assets/avatar-sarah.svg";
+    else if (state.request?.kind === "ac") avatar.src = "assets/design/photos/expert-3.jpg";
+    else avatar.src = "assets/design/photos/expert-omar.png";
+  }
   box.innerHTML = `<div class="day">${t("chat.today")}</div>`;
   if (back) back.dataset.go = chatReturnTo || (providerView ? "provider-home" : "client-home");
   state.messages.forEach((m) => {
